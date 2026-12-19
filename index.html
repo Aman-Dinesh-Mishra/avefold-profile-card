@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Aman Mishra · Developer Profile</title>
+  <script>
+
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch {}
+      const systemDark = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme =
+        saved === 'light' || saved === 'dark' ? saved : systemDark ? 'dark' : 'light';
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf3fc;
+      --glow: #d5e5ff;
+      --card: #ffffff;
+      --text: #14233d;
+      --muted: #50617b;
+      --line: #d5dfed;
+      --chip: #eef4ff;
+      --accent: #215acb;
+      --button: #215acb;
+      --button-hover: #194bad;
+      --button-text: #fff;
+      --shadow: 0 24px 70px #264c8020;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080f20;
+      --glow: #142b50;
+      --card: #111d32;
+      --text: #f0f5ff;
+      --muted: #a8b8d2;
+      --line: #293954;
+      --chip: #182a46;
+      --accent: #83b2ff;
+      --button: #86b4ff;
+      --button-hover: #a4c7ff;
+      --button-text: #0a1930;
+      --shadow: 0 28px 80px #0005;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(ellipse at 50% 12%, var(--glow), transparent 62%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .shell { width: min(100%, 680px); min-width: 0; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .mark { width: 12px; height: 12px; flex: none; border: 2px solid var(--accent); border-radius: 3px; transform: rotate(45deg); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    svg.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .profile {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .banner {
+      height: 132px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(115deg, #102342, #173f79 60%, #1b57ad);
+      border-bottom: 1px solid #6198ec55;
+    }
+    .banner svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .content { padding: 0 22px 24px; overflow-wrap: anywhere; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      margin-top: -42px;
+      margin-bottom: 15px;
+      border: 4px solid var(--card);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #4386f5, #17469c);
+      color: white;
+      font-size: 1.85rem;
+      font-weight: 650;
+      letter-spacing: -.065em;
+      box-shadow: 0 4px 14px #0002;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.15rem); line-height: 1.12; letter-spacing: -.055em; }
+    .role { margin: 7px 0 0; color: var(--accent); font-weight: 650; font-size: clamp(.95rem, 2.8vw, 1.13rem); }
+    .intro { margin: 19px 0 0; color: var(--muted); max-width: 55ch; }
+    .skills { margin-top: 25px; padding-top: 21px; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 12px; font-size: .75rem; font-weight: 750; color: var(--muted); text-transform: uppercase; letter-spacing: .14em; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .skill-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--chip);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .skill-list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 25px; }
+    .copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 10px 17px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: var(--button);
+      color: var(--button-text);
+      font-weight: 700;
+    }
+    .theme-toggle, .copy { transition: background-color .16s ease, transform .16s ease; }
+    .theme-toggle:hover { background: var(--chip); }
+    .copy:hover { background: var(--button-hover); }
+    .theme-toggle:active, .copy:active { transform: translateY(1px); }
+    .copy[data-copied="true"] { background: var(--button-hover); }
+    .status { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+    .fallback {
+      margin-top: 12px;
+      width: min(100%, 24rem);
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--chip);
+      color: var(--text);
+      font: inherit;
+    }
+    .fallback:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    @media (min-width: 560px) {
+      body { padding: 48px 24px; }
+      .banner { height: 178px; }
+      .content { padding: 0 38px 36px; }
+      .avatar { width: 96px; height: 96px; margin-top: -48px; margin-bottom: 18px; font-size: 2.2rem; }
+      .intro { margin-top: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="toolbar">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span> Developer profile</div>
+      <button class="theme-toggle" type="button" id="theme-toggle" hidden>
+        <svg class="icon" id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+        <span id="theme-label">Theme</span>
+      </button>
+    </header>
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="banner" aria-hidden="true">
+        <svg viewBox="0 0 680 178" preserveAspectRatio="xMaxYMid slice">
+          <defs>
+            <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M26 0H0V26" fill="none" stroke="#a8caff" stroke-opacity=".12"/>
+            </pattern>
+            <linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            <mask id="grid-mask"><rect width="680" height="178" fill="url(#fade)"/></mask>
+          </defs>
+          <rect width="680" height="178" fill="url(#grid)" mask="url(#grid-mask)"/>
+          <g fill="none" stroke="#9dc6ff" stroke-width="1.2" opacity=".52" transform="translate(525 89) rotate(-18)">
+            <ellipse rx="136" ry="48"/>
+            <ellipse rx="112" ry="39"/>
+            <ellipse rx="88" ry="30"/>
+            <ellipse rx="64" ry="21"/>
+            <ellipse rx="40" ry="12"/>
+          </g>
+          <circle cx="632" cy="54" r="3.5" fill="#b9d7ff"/>
+        </svg>
+      </div>
+      <div class="content">
+        <div class="avatar" aria-hidden="true">AM</div>
+        <h1 id="profile-name">Aman Mishra</h1>
+        <p class="role">Software Engineer | AI &amp; Data Science</p>
+        <p class="intro">I build thoughtful software at the intersection of engineering, AI, and data science, with a focus on clear interfaces and practical solutions.</p>
+        <section class="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>TypeScript</li>
+            <li>React.js</li>
+
+          </ul>
+        </section>
+        <div class="actions">
+          <button class="copy" type="button" id="copy-email" hidden>
+            <svg class="icon" id="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            Copy email
+          </button>
+          <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <input class="fallback" id="email-fallback" type="text" aria-label="Email address to copy manually" readonly hidden>
+        <noscript><p>Email: aman.mishra@example.com</p></noscript>
+      </div>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const themeIcon = document.getElementById('theme-icon');
+    const preference = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let hasChoice = false;
+    try { hasChoice = ['light', 'dark'].includes(localStorage.getItem('profile-theme')); } catch {}
+
+    const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>';
+    const moon = '<path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/>';
+    function updateThemeControl() {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      themeLabel.textContent = next === 'light' ? 'Use light mode' : 'Use dark mode';
+      themeIcon.innerHTML = next === 'light' ? sun : moon;
+    }
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      hasChoice = true;
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+      updateThemeControl();
+    });
+    function handlePreferenceChange(event) {
+      if (!hasChoice) {
+        root.dataset.theme = event.matches ? 'dark' : 'light';
+        updateThemeControl();
+      }
+    }
+    if (preference?.addEventListener) preference.addEventListener('change', handlePreferenceChange);
+    else if (preference?.addListener) preference.addListener(handlePreferenceChange);
+
+    window.addEventListener('storage', event => {
+      if (event.key !== 'profile-theme' && event.key !== null) return;
+      hasChoice = event.newValue === 'light' || event.newValue === 'dark';
+      root.dataset.theme = hasChoice ? event.newValue : preference?.matches ? 'dark' : 'light';
+      updateThemeControl();
+    });
+    updateThemeControl();
+    themeButton.hidden = false;
+
+    const email = 'aman.mishra@example.com';
+    const copyButton = document.getElementById('copy-email');
+    const copyIcon = document.getElementById('copy-icon');
+    const envelopeIcon = copyIcon.innerHTML;
+    const status = document.getElementById('copy-status');
+    const fallback = document.getElementById('email-fallback');
+    let feedbackTimer;
+    let copying = false;
+    function resetCopyFeedback() {
+      status.textContent = '';
+      delete copyButton.dataset.copied;
+      copyIcon.innerHTML = envelopeIcon;
+    }
+    async function copyAddress() {
+      if (copying) return;
+      copying = true;
+      clearTimeout(feedbackTimer);
+      fallback.hidden = true;
+      resetCopyFeedback();
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(email);
+        copyButton.dataset.copied = 'true';
+        copyIcon.innerHTML = '<path d="m5 12 4 4L19 6"/>';
+        status.textContent = 'Email copied!';
+      } catch {
+        status.textContent = 'Could not copy. Select the address below to copy it manually.';
+        fallback.value = email;
+        fallback.hidden = false;
+        return;
+      } finally {
+        copying = false;
+      }
+      feedbackTimer = setTimeout(resetCopyFeedback, 3000);
+    }
+    fallback.addEventListener('focus', () => fallback.select());
+    copyButton.addEventListener('click', copyAddress);
+    copyButton.hidden = false;
+  </script>
+</body>
+</html>
